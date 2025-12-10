@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Spotkań Biznesowych</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Section (Login/Register) -->
+    <div id="authSection" class="container">
+        <div class="card">
+            <h1>Kalkulator Spotkań Biznesowych</h1>
+            <p class="subtitle">Zaloguj się lub zarejestruj, aby korzystać z kalkulatora</p>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2 class="auth-title">Logowanie</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input 
+                            type="email" 
+                            id="loginEmail" 
+                            name="email" 
+                            required 
+                            placeholder="Wpisz email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Hasło</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            name="password" 
+                            required 
+                            placeholder="Wpisz hasło"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-calculate">Zaloguj się</button>
+                </form>
+                
+                <p class="auth-switch">
+                    Nie masz konta? <a href="#" onclick="showRegister(event)">Zarejestruj się</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form hidden">
+                <h2 class="auth-title">Rejestracja</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerFirstName">Imię</label>
+                        <input 
+                            type="text" 
+                            id="registerFirstName" 
+                            name="firstName" 
+                            required 
+                            placeholder="Wpisz imię"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerLastName">Nazwisko</label>
+                        <input 
+                            type="text" 
+                            id="registerLastName" 
+                            name="lastName" 
+                            required 
+                            placeholder="Wpisz nazwisko"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input 
+                            type="email" 
+                            id="registerEmail" 
+                            name="email" 
+                            required 
+                            placeholder="Wpisz email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Hasło</label>
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            name="password" 
+                            required 
+                            placeholder="Wpisz hasło (min. 6 znaków)"
+                            minlength="6"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPercent">Na jakim procencie jesteś?</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="number" 
+                                id="registerPercent" 
+                                name="percent" 
+                                required 
+                                min="1"
+                                max="100"
+                                step="1"
+                                placeholder="np. 70"
+                            >
+                            <span class="currency">%</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-calculate">Zarejestruj się</button>
+                </form>
+                
+                <p class="auth-switch">
+                    Masz już konto? <a href="#" onclick="showLogin(event)">Zaloguj się</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Section (only visible after login) -->
+    <div id="calculatorSection" class="hidden">
+        <!-- User Header -->
+        <div class="user-header">
+            <div class="container">
+                <div class="user-info">
+                    <span class="user-greeting">Witaj, <span id="userName"></span>!</span>
+                    <button class="btn-logout" onclick="logout()">Wyloguj</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="container">
+            <div class="main-tabs">
+                <button class="main-tab active" onclick="showMainTab('calculator')">
+                    Kalkulator
+                </button>
+                <button class="main-tab" onclick="showMainTab('contracts')">
+                    Moje umowy
+                </button>
+                <button class="main-tab" onclick="showMainTab('commission')">
+                    Moja prowizja
+                </button>
+                <button class="main-tab" onclick="showMainTab('percent')">
+                    Twój procent
+                </button>
+            </div>
+        </div>
+
+        <!-- Calculator Tab -->
+        <div id="calculatorTab" class="tab-content">
+            <div class="container">
+                <div class="card">
+                    <h1>Kalkulator Spotkań Biznesowych</h1>
+                    <p class="subtitle">Oblicz ile spotkań musisz umówić, aby osiągnąć swój cel</p>
+                    
+                    <form id="calculatorForm">
+                        <div class="form-group">
+                            <label for="earnings">Ile chcesz zarobić w tym miesiącu?</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="number" 
+                                    id="earnings" 
+                                    name="earnings" 
+                                    required 
+                                    min="1"
+                                    step="1"
+                                    placeholder="np. 21000"
+                                >
+                                <span class="currency">PLN</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cycles">Ile cykli planujesz przepracować?</label>
+                            <input 
+                                type="number" 
+                                id="cycles" 
+                                name="cycles" 
+                                required 
+                                min="1"
+                                step="1"
+                                placeholder="np. 6"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn-calculate">Oblicz</button>
+                    </form>
+
+                    <div id="results" class="results hidden">
+                        <div class="results-header">
+                            <h2>Twój Plan Działania</h2>
+                        </div>
+                        
+                        <div class="result-item highlight">
+                            <div class="result-icon">📋</div>
+                            <div class="result-content">
+                                <p class="result-text">Potrzebujesz <span class="result-value" id="contracts"></span> umów, które muszą wejść w proces</p>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-icon">📅</div>
+                            <div class="result-content">
+                                <p class="result-text">Musisz umówić łącznie <span class="result-value" id="totalMeetings"></span> spotkań</p>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-icon">⚡</div>
+                            <div class="result-content">
+                                <p class="result-text">Musisz dziennie umawiać <span class="result-value" id="dailyMeetings"></span> spotkań</p>
+                            </div>
+                        </div>
+
+                        <button class="btn-reset" onclick="resetForm()">Oblicz ponownie</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contracts Tab -->
+        <div id="contractsTab" class="tab-content hidden">
+            <div class="container">
+                <div class="card">
+                    <h1>Moje umowy</h1>
+                    
+                    <!-- Sub Tabs -->
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" onclick="showSubTab('inProcess')">
+                            Umowy w procesie
+                        </button>
+                        <button class="sub-tab" onclick="showSubTab('toPayout')">
+                            Umowy do wypłacenia
+                        </button>
+                    </div>
+
+                    <!-- In Process Sub Tab -->
+                    <div id="inProcessTab" class="sub-tab-content">
+                        <button class="btn-add-contract" onclick="showAddContractForm()">
+                            ➕ Dodaj spisaną umowę
+                        </button>
+
+                        <!-- Add Contract Form -->
+                        <div id="addContractForm" class="add-contract-form hidden">
+                            <h3>Dodaj nową umowę</h3>
+                            <form id="contractFormElement">
+                                <div class="form-group">
+                                    <label for="clientName">Imię i nazwisko klienta</label>
+                                    <input 
+                                        type="text" 
+                                        id="clientName" 
+                                        required 
+                                        placeholder="np. Jan Kowalski"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="margin">Jaką marżę wygenerowałeś?</label>
+                                    <div class="input-wrapper">
+                                        <input 
+                                            type="number" 
+                                            id="margin" 
+                                            required 
+                                            min="1"
+                                            step="1"
+                                            placeholder="np. 10000"
+                                        >
+                                        <span class="currency">PLN</span>
+                                    </div>
+                                    <small class="form-hint">Twoja prowizja zostanie automatycznie obliczona na podstawie Twojego procentu</small>
+                                </div>
+
+                                <div class="form-buttons">
+                                    <button type="submit" class="btn-calculate">Dodaj klienta</button>
+                                    <button type="button" class="btn-cancel" onclick="hideAddContractForm()">Anuluj</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Contracts List -->
+                        <div id="contractsList" class="contracts-list">
+                            <!-- Contracts will be added here dynamically -->
+                        </div>
+
+                        <!-- Total Potential Payout -->
+                        <div id="totalPotential" class="total-potential hidden">
+                            <p>Potencjalna kwota do wypłaty: <span id="totalPotentialAmount">0</span> zł</p>
+                        </div>
+                    </div>
+
+                    <!-- To Payout Sub Tab -->
+                    <div id="toPayoutTab" class="sub-tab-content hidden">
+                        <div id="finalizedContractsList" class="contracts-list">
+                            <p class="empty-state">Brak sfinalizowanych umów</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Commission Tab -->
+        <div id="commissionTab" class="tab-content hidden">
+            <div class="container">
+                <div class="card">
+                    <h1>Moja prowizja</h1>
+                    
+                    <div class="commission-summary">
+                        <div class="commission-total commission-finalized">
+                            <p class="commission-amount"><span id="commissionTotalAmount">0</span> zł</p>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Sfinalizowane umowy</h3>
+                    <div id="commissionContractsList" class="contracts-list">
+                        <p class="empty-state">Brak sfinalizowanych umów</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Percent Tab -->
+        <div id="percentTab" class="tab-content hidden">
+            <div class="container">
+                <div class="card">
+                    <h1>Twój procent</h1>
+                    <p class="subtitle">Zarządzaj swoim procentem prowizji</p>
+                    
+                    <div class="percent-display">
+                        <div class="percent-value">
+                            <span id="currentPercent">0</span>%
+                        </div>
+                    </div>
+
+                    <div class="percent-edit">
+                        <h3>Edytuj swój procent</h3>
+                        <form id="percentFormElement">
+                            <div class="form-group">
+                                <label for="newPercent">Nowy procent prowizji</label>
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="number" 
+                                        id="newPercent" 
+                                        required 
+                                        min="1"
+                                        max="100"
+                                        step="1"
+                                        placeholder="np. 90"
+                                    >
+                                    <span class="currency">%</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-calculate">Aktualizuj procent</button>
+                        </form>
+                    </div>
+
+                    <div class="percent-info">
+                        <p>ℹ️ Twój procent jest używany do automatycznego obliczania Twojej prowizji z każdej wygenerowanej marży.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast Overlay -->
+    <div id="toastOverlay" class="toast-overlay hidden"></div>
+    
+    <!-- Success Toast -->
+    <div id="successToast" class="success-toast hidden">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-content">
+            <p class="toast-title">Gratulacje!</p>
+            <p class="toast-message">Do wypłaty masz <span id="toastAmount">0</span> zł</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

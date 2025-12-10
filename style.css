@@ -1,0 +1,992 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+body:has(#authSection:not(.hidden)) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #2d3748;
+    font-size: 28px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #718096;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Form styles */
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input[type="text"]:invalid:not(:placeholder-shown),
+input[type="number"]:invalid:not(:placeholder-shown),
+input[type="email"]:invalid:not(:placeholder-shown),
+input[type="password"]:invalid:not(:placeholder-shown) {
+    border-color: #fc8181;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    padding-right: 60px;
+}
+
+.currency {
+    position: absolute;
+    right: 16px;
+    color: #718096;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.btn-calculate {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+}
+
+/* Results styles */
+.results {
+    margin-top: 30px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* User Header */
+.user-header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.user-greeting {
+    color: #2d3748;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.btn-logout {
+    padding: 8px 20px;
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Auth Forms */
+.auth-form {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.auth-title {
+    color: #2d3748;
+    font-size: 22px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-switch a:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.results-header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.results-header h2 {
+    color: #2d3748;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.results-name {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.result-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: #f7fafc;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    background: #edf2f7;
+    transform: translateX(4px);
+}
+
+.result-item.highlight {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-left-color: #764ba2;
+}
+
+.result-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.result-content {
+    flex: 1;
+}
+
+.result-text {
+    color: #2d3748;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.result-value {
+    color: #667eea;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.btn-reset {
+    width: 100%;
+    padding: 14px;
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-reset:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Calculator Section */
+#calculatorSection {
+    padding-top: 0;
+}
+
+#calculatorSection .container {
+    padding-top: 20px;
+}
+
+/* Main Tabs */
+.main-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.main-tab {
+    flex: 1;
+    padding: 14px 16px;
+    background: white;
+    color: #718096;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.main-tab:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.main-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.tab-content {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Sub Tabs */
+.sub-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.sub-tab {
+    padding: 10px 24px;
+    background: transparent;
+    color: #718096;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sub-tab:hover {
+    color: #667eea;
+}
+
+.sub-tab.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+.sub-tab-content {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Add Contract Button */
+.btn-add-contract {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-add-contract:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+}
+
+/* Add Contract Form */
+.add-contract-form {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #e2e8f0;
+}
+
+.add-contract-form h3 {
+    color: #2d3748;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-buttons button {
+    flex: 1;
+}
+
+.btn-cancel {
+    padding: 16px;
+    background: white;
+    color: #718096;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+    background: #f7fafc;
+    border-color: #cbd5e0;
+}
+
+/* Contracts List */
+.contracts-list {
+    margin-top: 20px;
+}
+
+.contract-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    background: #f7fafc;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.contract-item:hover {
+    background: #edf2f7;
+    transform: translateX(4px);
+}
+
+.contract-info {
+    flex: 1;
+}
+
+.contract-name {
+    color: #2d3748;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.contract-margin {
+    color: #718096;
+    font-size: 15px;
+}
+
+.contract-margin span {
+    color: #f59e0b;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.contract-margin.finalized-margin span {
+    color: #48bb78;
+}
+
+.contract-actions {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+}
+
+.btn-finalize {
+    padding: 10px 16px;
+    background: #48bb78;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(72, 187, 120, 0.2);
+}
+
+.btn-finalize:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(72, 187, 120, 0.3);
+}
+
+.btn-finalize:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(72, 187, 120, 0.2);
+}
+
+.contract-item.finalized {
+    border-left-color: #48bb78;
+    background: #f0fdf4;
+}
+
+.contract-item.finalized:hover {
+    background: #dcfce7;
+}
+
+.contract-item.finalized .btn-finalize {
+    background: #718096;
+}
+
+.contract-item.finalized .btn-finalize:hover {
+    background: #4a5568;
+}
+
+.btn-delete {
+    padding: 10px 16px;
+    background: #fc8181;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(252, 129, 129, 0.2);
+}
+
+.btn-delete:hover {
+    background: #f56565;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(252, 129, 129, 0.3);
+}
+
+.btn-delete:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(252, 129, 129, 0.2);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    color: #a0aec0;
+    padding: 40px 20px;
+    font-size: 15px;
+}
+
+/* Total Potential */
+.total-potential {
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 12px;
+    border: 2px solid #f59e0b;
+}
+
+.total-potential p {
+    color: #78350f;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+}
+
+.total-potential span {
+    color: #f59e0b;
+    font-size: 24px;
+}
+
+/* Commission Summary */
+.commission-summary {
+    margin: 30px 0;
+}
+
+.commission-total {
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.commission-total.commission-finalized {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border: 2px solid #48bb78;
+}
+
+.commission-total p:first-child {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.commission-amount {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.commission-finalized .commission-amount {
+    color: #48bb78;
+}
+
+.section-title {
+    color: #2d3748;
+    font-size: 20px;
+    margin: 30px 0 20px 0;
+    padding-top: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+/* Additional styling for better UX */
+.contract-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.contract-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: inherit;
+    transition: width 0.3s ease;
+}
+
+.contract-item:hover::before {
+    width: 8px;
+}
+
+/* Toast Overlay */
+.toast-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Success Toast */
+.success-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    text-align: center;
+    animation: toastIn 0.3s ease-out;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.toast-icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+}
+
+.toast-title {
+    color: #2d3748;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.toast-message {
+    color: #48bb78;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.toast-message span {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Percent Tab */
+.percent-display {
+    margin: 30px 0;
+}
+
+.percent-value {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    font-size: 72px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.percent-edit {
+    background: #f7fafc;
+    padding: 24px;
+    border-radius: 12px;
+    margin: 30px 0;
+    border: 2px solid #e2e8f0;
+}
+
+.percent-edit h3 {
+    color: #2d3748;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.percent-info {
+    background: #edf2f7;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    margin-top: 20px;
+}
+
+.percent-info p {
+    color: #4a5568;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.form-hint {
+    display: block;
+    color: #718096;
+    font-size: 13px;
+    margin-top: 6px;
+    font-style: italic;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 640px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .user-header {
+        padding: 12px 20px;
+        margin-bottom: 20px;
+    }
+
+    .user-info {
+        padding: 0 10px;
+    }
+
+    .user-greeting {
+        font-size: 14px;
+    }
+
+    .btn-logout {
+        padding: 6px 16px;
+        font-size: 13px;
+    }
+
+    .main-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .main-tab {
+        padding: 12px 12px;
+        font-size: 13px;
+    }
+
+    .sub-tabs {
+        flex-direction: column;
+        gap: 5px;
+        border-bottom: none;
+    }
+
+    .sub-tab {
+        padding: 10px;
+        border-bottom: 2px solid #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .sub-tab.active {
+        background: #f7fafc;
+        border-bottom-color: #667eea;
+    }
+
+    .contract-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .contract-actions {
+        width: 100%;
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .contract-actions button {
+        flex: 1;
+        font-size: 12px;
+        padding: 10px 8px;
+    }
+
+    .commission-amount {
+        font-size: 36px;
+    }
+    
+    .commission-total {
+        padding: 24px 20px;
+    }
+
+    .success-toast {
+        width: 90%;
+        max-width: 350px;
+        padding: 24px 20px;
+    }
+
+    .toast-icon {
+        font-size: 48px;
+    }
+
+    .toast-title {
+        font-size: 20px;
+    }
+
+    .toast-message {
+        font-size: 16px;
+    }
+
+    .toast-message span {
+        font-size: 22px;
+    }
+
+    .percent-value {
+        font-size: 56px;
+        padding: 30px;
+    }
+
+    .percent-edit {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        padding: 12px 14px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .btn-calculate {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .result-item {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .result-icon {
+        font-size: 24px;
+    }
+
+    .result-text {
+        font-size: 15px;
+    }
+
+    .result-value {
+        font-size: 18px;
+    }
+
+    .results-header h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .card {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+}
+
+/* Tablet landscape */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container {
+        max-width: 700px;
+    }
+}
+
+/* Prevent number input spinners on some browsers */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
